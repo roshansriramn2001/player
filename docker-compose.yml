@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════
+# PLEX Streaming Platform - Docker Compose
+# ═══════════════════════════════════════════
+#
+# Usage:
+#   docker compose up -d          # Start in background
+#   docker compose logs -f        # View logs
+#   docker compose down           # Stop
+#   docker compose up --build -d  # Rebuild and start
+#
+
+services:
+  plex:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: plex-streaming
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      # Persistent data volumes
+      - plex-database:/app/database
+      - plex-media:/app/media
+      - plex-thumbnails:/app/thumbnails
+      - plex-uploads:/app/uploads
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DB_PATH=./database/plex.db
+      - MEDIA_PATH=./media
+      - THUMBNAILS_PATH=./thumbnails
+      - UPLOADS_PATH=./uploads
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/categories"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Resource limits (adjust based on your hardware)
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 256M
+
+volumes:
+  plex-database:
+    driver: local
+  plex-media:
+    driver: local
+  plex-thumbnails:
+    driver: local
+  plex-uploads:
+    driver: local

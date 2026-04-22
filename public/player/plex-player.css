@@ -1,0 +1,714 @@
+/* ═══════════════════════════════════════════
+   PLEX PLAYER - Standalone Player Styles
+   ═══════════════════════════════════════════ */
+
+.plex-player {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.plex-player * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.plex-player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ── Large Center Play Button ── */
+.plex-player__big-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.25);
+    border: 2px solid rgba(168, 85, 247, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.plex-player__big-play svg {
+    width: 36px;
+    height: 36px;
+    fill: #c084fc;
+    margin-left: 4px;
+}
+
+.plex-player__big-play:hover {
+    background: rgba(168, 85, 247, 0.4);
+    border-color: #a855f7;
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+.plex-player.playing .plex-player__big-play {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* ── Loading Spinner ── */
+.plex-player__loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(168, 85, 247, 0.2);
+    border-top-color: #a855f7;
+    border-radius: 50%;
+    animation: plexSpin 0.8s linear infinite;
+    z-index: 10;
+    display: none;
+}
+
+.plex-player.buffering .plex-player__loader {
+    display: block;
+}
+
+.plex-player.buffering .plex-player__big-play {
+    display: none;
+}
+
+@keyframes plexSpin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Top Bar (Back, Title, Server, Info) ── */
+.plex-player__top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.plex-player.controls-visible .plex-player__top-bar {
+    opacity: 1;
+}
+
+.plex-player__top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plex-player__top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plex-player__back-btn,
+.plex-player__info-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: #fff;
+    background: none;
+    border: none;
+}
+
+.plex-player__back-btn:hover,
+.plex-player__info-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.plex-player__back-btn svg,
+.plex-player__info-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* ── Server Selector (Top Right) ── */
+.plex-player__server-select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.plex-player__server-select:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.plex-player__server-select svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.plex-player__server-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+.plex-player__server-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    background: rgba(20, 20, 35, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 6px;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.plex-player__server-dropdown.open {
+    display: block;
+    animation: plexMenuIn 0.2s ease;
+}
+
+.plex-player__server-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    transition: background 0.15s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.plex-player__server-option:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.plex-player__server-option.active {
+    color: #a855f7;
+}
+
+.plex-player__server-option.active::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a855f7;
+}
+
+/* ── Control Bar ── */
+.plex-player__controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    padding: 0 16px 12px;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.plex-player.controls-visible .plex-player__controls {
+    opacity: 1;
+}
+
+/* ── Progress Bar / Seekbar ── */
+.plex-player__progress-container {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 0;
+    margin-bottom: 4px;
+}
+
+.plex-player__progress-bar {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    overflow: visible;
+    transition: height 0.15s ease;
+}
+
+.plex-player__progress-container:hover .plex-player__progress-bar {
+    height: 6px;
+}
+
+.plex-player__progress-buffered {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.plex-player__progress-played {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #a855f7;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.plex-player__progress-thumb {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: #a855f7;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.15s ease;
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.plex-player__progress-container:hover .plex-player__progress-thumb {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.plex-player__progress-tooltip {
+    position: absolute;
+    bottom: 100%;
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    margin-bottom: 8px;
+    transition: opacity 0.15s ease;
+}
+
+.plex-player__progress-container:hover .plex-player__progress-tooltip {
+    opacity: 1;
+}
+
+/* ── Controls Row ── */
+.plex-player__controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.plex-player__controls-left,
+.plex-player__controls-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── Control Buttons ── */
+.plex-player__btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: rgba(255, 255, 255, 0.9);
+    background: none;
+    border: none;
+    position: relative;
+}
+
+.plex-player__btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.plex-player__btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.plex-player__btn--play svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* ── Volume Control with Horizontal Expansion ── */
+.plex-player__volume-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.plex-player__volume-slider-wrap {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.plex-player__volume-wrap:hover .plex-player__volume-slider-wrap {
+    width: 100px;
+    opacity: 1;
+    padding-left: 4px;
+}
+
+.plex-player__volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 90px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.plex-player__volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #a855f7;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
+}
+
+.plex-player__volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #a855f7;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
+}
+
+/* ── Time Display ── */
+.plex-player__time {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0 8px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Settings Panel (Gear Menu) ── */
+.plex-player__settings-panel {
+    position: absolute;
+    bottom: 70px;
+    right: 16px;
+    min-width: 260px;
+    background: rgba(18, 18, 28, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 8px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.7);
+}
+
+.plex-player__settings-panel.open {
+    display: block;
+    animation: plexMenuIn 0.25s ease;
+}
+
+@keyframes plexMenuIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.plex-player__settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    color: #fff;
+    font-size: 14px;
+}
+
+.plex-player__settings-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.plex-player__settings-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plex-player__settings-item-left svg {
+    width: 20px;
+    height: 20px;
+    fill: #a855f7;
+}
+
+.plex-player__settings-item-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+}
+
+.plex-player__settings-item-right svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* ── Settings Sub-panel ── */
+.plex-player__settings-sub {
+    display: none;
+}
+
+.plex-player__settings-sub.open {
+    display: block;
+    animation: plexMenuIn 0.2s ease;
+}
+
+.plex-player__settings-sub-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 4px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    width: 100%;
+    text-align: left;
+}
+
+.plex-player__settings-sub-header svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transform: rotate(180deg);
+}
+
+.plex-player__settings-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: background 0.15s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.plex-player__settings-option:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.plex-player__settings-option.active {
+    color: #a855f7;
+}
+
+.plex-player__settings-option.active::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a855f7;
+    margin-left: auto;
+}
+
+/* ── Subtitle Upload Button ── */
+.plex-player__subtitle-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #a855f7;
+    transition: background 0.15s ease;
+    border: 1px dashed rgba(168, 85, 247, 0.3);
+    background: rgba(168, 85, 247, 0.05);
+    width: 100%;
+    text-align: left;
+    margin-top: 4px;
+}
+
+.plex-player__subtitle-upload:hover {
+    background: rgba(168, 85, 247, 0.1);
+    border-color: rgba(168, 85, 247, 0.5);
+}
+
+.plex-player__subtitle-upload svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* ── Fullscreen ── */
+.plex-player:fullscreen,
+.plex-player:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+}
+
+.plex-player:fullscreen video,
+.plex-player:-webkit-full-screen video {
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .plex-player__btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .plex-player__btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .plex-player__time {
+        font-size: 11px;
+        padding: 0 4px;
+    }
+
+    .plex-player__big-play {
+        width: 64px;
+        height: 64px;
+    }
+
+    .plex-player__big-play svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .plex-player__volume-wrap:hover .plex-player__volume-slider-wrap {
+        width: 70px;
+    }
+
+    .plex-player__volume-slider {
+        width: 60px;
+    }
+
+    .plex-player__settings-panel {
+        min-width: 220px;
+        right: 8px;
+        bottom: 60px;
+    }
+
+    .plex-player__top-bar {
+        padding: 10px 12px;
+    }
+
+    .plex-player__server-select {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .plex-player__controls {
+        padding: 0 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .plex-player__controls-left .plex-player__btn:nth-child(n+4) {
+        display: none;
+    }
+
+    .plex-player__time {
+        font-size: 10px;
+    }
+
+    .plex-player__settings-panel {
+        left: 8px;
+        right: 8px;
+        min-width: auto;
+    }
+}

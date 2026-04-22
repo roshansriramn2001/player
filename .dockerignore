@@ -1,0 +1,26 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.env.local
+.env.*.local
+*.md
+!README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Data directories (persisted via volumes)
+database/
+media/
+thumbnails/
+uploads/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
